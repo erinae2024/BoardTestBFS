@@ -478,7 +478,9 @@ public class BoardTestBFS {
                 }
 
                 if(agent.tasksLeft() == 0){ //if there are no tasks left
-                    if(agent.getX() == boss.getX() && agent.getY() == boss.getY()){ //and agent is on boss tile
+                    Tile tile = agent.scan(MAX_ROW, MAX_COL, grid, 0, 0);
+                    String tileIcon = tile.getIcon();
+                    if(tileIcon.equals("[B]")){ //and agent is on boss tile
                         agent.end();
                         endBFS = true; //endDFS regardless if there is nodes left to be explored
                     }
@@ -570,7 +572,7 @@ static void BFSEnter (Agent agent, Tile boss, Tile[][] grid, Boolean[][] visited
 
         boolean unvisitedExists = false;
         pos unvisited = new pos(0, 0); //initialize unvisited tile if there is left in the stack
-        boolean endDFS = false;
+        boolean endBFS = false;
 
         
 
@@ -605,7 +607,7 @@ static void BFSEnter (Agent agent, Tile boss, Tile[][] grid, Boolean[][] visited
                 posQueue.add(new pos(adjR, adjC));
         }
 
-        while(!posQueue.isEmpty() && endDFS == false){
+        while(!posQueue.isEmpty() && endBFS == false){
             pos curr = posQueue.remove(); // pop the ToS
             int row = curr.row;
             int col = curr.col;
@@ -662,9 +664,11 @@ static void BFSEnter (Agent agent, Tile boss, Tile[][] grid, Boolean[][] visited
                 }
 
                 if(agent.tasksLeft() == 0){ //if there are no tasks left
-                    if(agent.getX() == boss.getX() && agent.getY() == boss.getY()){ //and agent is on boss tile
+                    Tile tile = agent.scan(MAX_ROW, MAX_COL, grid, 0, 0);
+                    String tileIcon = tile.getIcon();
+                    if(tileIcon.equals("[B]")){ //and agent is on boss tile
                         agent.end();
-                        endDFS = true; //endDFS regardless if there is nodes left to be explored
+                        endBFS = true; //endDFS regardless if there is nodes left to be explored
                     }
                 }
 
